@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hidden Kerala | Discover the Unseen</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f5ec;
+  color: #183d30;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #bd995d;
+}
+
+nav a {
+  text-decoration: none;
+  color: #183d30;
+  margin-left: 22px;
+}
+
+.hero {
+  min-height: 520px;
+  background:
+    linear-gradient(90deg, #102b22dd, #102b2244),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600")
+    center/cover;
+  display: flex;
+  align-items: center;
+  padding: 70px 10%;
+  color: white;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero small {
+  color: #e2c48e;
+  letter-spacing: 4px;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 7vw, 76px);
+  margin: 25px 0;
+}
+
+.hero p {
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.main-btn {
+  display: inline-block;
+  background: #c8a66a;
+  color: #102b22;
+  text-decoration: none;
+  padding: 15px 25px;
+  margin-top: 25px;
+  border-radius: 4px;
+}
+
+section {
+  padding: 75px 9%;
+}
+
+.label {
+  color: #a17d43;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+h2 {
+  font-family: Georgia, serif;
+  font-size: 40px;
+  margin: 15px 0;
+}
+
+.description {
+  color: #69756d;
+  line-height: 1.8;
+  max-width: 600px;
+}
+
+#search {
+  margin-top: 25px;
+  width: 100%;
+  max-width: 450px;
+  padding: 14px;
+  border: 1px solid #cbd3c9;
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #183d3010;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.card-info {
+  padding: 22px;
+}
+
+.card-info small {
+  color: #a17d43;
+}
+
+.card-info h3 {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  margin: 12px 0;
+}
+
+.card-info p {
+  color: #69756d;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.card button {
+  margin-top: 18px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  background: #eaf0e8;
+  color: #183d30;
+  cursor: pointer;
+}
+
+#finder {
+  background: #183d30;
+  color: white;
+  text-align: center;
+}
+
+#finder h2 {
+  color: white;
+}
+
+#finder .description {
+  color: #d5e1d9;
+  margin: auto;
+}
+
+.moods {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.moods button {
+  padding: 13px 22px;
+  border: 1px solid #b6c6b9;
+  border-radius: 30px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.moods button:hover,
+.moods button.active {
+  background: #c8a66a;
+  color: #102b22;
+}
+
+#result {
+  margin-top: 30px;
+  color: #e7d0a5;
+  line-height: 1.8;
+}
+
+footer {
+  padding: 45px;
+  background: #102b22;
+  color: white;
+  text-align: center;
+}
+
+footer p {
+  margin-top: 12px;
+  color: #c4d1c7;
+}
+
+@media(max-width: 800px) {
+  .destination-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 550px) {
+  nav {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  nav a {
+    margin-left: 8px;
+    font-size: 13px;
+  }
+  .destination-grid {
+    grid-template-columns: 1fr;
+  }
+  section {
+    padding: 55px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">HIDDEN <span>KERALA.</span></div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#destinations">Explore</a>
+    <a href="#finder">Mood Finder</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-content">
+    <small>GOD'S OWN COUNTRY · INDIA</small>
+
+    <h1>Beyond the Ordinary.<br>
+    Discover the Unseen.</h1>
+
+    <p>
+      There is more to Kerala than meets the eye.
+      Discover secret landscapes, peaceful villages
+      and unforgettable experiences waiting to be explored.
+    </p>
+
+    <a href="#destinations" class="main-btn">
+      Explore Kerala →
+    </a>
+  </div>
+</header>
+
+<section id="destinations">
+
+  <div class="label">YOUR NEXT ADVENTURE</div>
+
+  <h2>Places Worth Discovering</h2>
+
+  <p class="description">
+    Escape the ordinary and discover the beauty
+    hidden in every corner of Kerala.
+  </p>
+
+  <input id="search" type="text"
+    placeholder="Search for a destination...">
+
+  <div class="destination-grid">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700"
+        alt="Mountain landscape">
+      <div class="card-info">
+        <small>IDUKKI · HILLS</small>
+        <h3>Marayoor</h3>
+        <p>Discover sandalwood forests and
+        beautiful mountain landscapes.</p>
+        <button onclick="savePlace(this)">♡ Save</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=700"
+        alt="Green valley">
+      <div class="card-info">
+        <small>IDUKKI · VILLAGE</small>
+        <h3>Kanthalloor</h3>
+        <p>Experience cool weather, orchards
+        and peaceful countryside scenery.</p>
+        <button onclick="savePlace(this)">♡ Save</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=700"
+        alt="Ocean waves">
+      <div class="card-info">
+        <small>KASARAGOD · BACKWATERS</small>
+        <h3>Valiyaparamba</h3>
+        <p>Explore peaceful backwaters and
+        beautiful coastal landscapes.</p>
+        <button onclick="savePlace(this)">♡ Save</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=700"
+        alt="Forest">
+      <div class="card-info">
+        <small>KOLLAM · FOREST</small>
+        <h3>Thenmala</h3>
+        <p>Discover forest trails and
+        exciting eco-tourism experiences.</p>
+        <button onclick="savePlace(this)">♡ Save</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=700"
+        alt="Nature landscape">
+      <div class="card-info">
+        <small>KOLLAM · ISLAND</small>
+        <h3>Munroe Island</h3>
+        <p>Enjoy village life, canals and
+        peaceful backwater journeys.</p>
+        <button onclick="savePlace(this)">♡ Save</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?w=700"
+        alt="Waterfall">
+      <div class="card-info">
+        <small>THRISSUR · WATERFALL</small>
+        <h3>Athirappilly</h3>
+        <p>Experience breathtaking waterfalls
+        surrounded by tropical greenery.</p>
+        <button onclick="savePlace(this)">♡ Save</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="finder">
+
+  <div class="label">A LITTLE MAGIC</div>
+
+  <h2>Where Should You Go?</h2>
+
+  <p class="description">
+    Tell us your mood. We'll suggest a Kerala
+    destination for your next adventure.
+  </p>
+
+  <div class="moods">
+    <button onclick="findPlace('peace',this)">
+      😌 I need peace
+    </button>
+
+    <button onclick="findPlace('adventure',this)">
+      🏕 Adventure
+    </button>
+
+    <button onclick="findPlace('nature',this)">
+      🌿 Nature lover
+    </button>
+
+    <button onclick="findPlace('water',this)">
+      🌊 Near water
+    </button>
+  </div>
+
+  <div id="result">
+    Your next adventure is one click away!
+  </div>
+
+</section>
+
+<section id="about">
+  <div class="label">OUR STORY</div>
+  <h2>Kerala Has Stories to Tell.</h2>
+  <p class="description">
+    Hidden Kerala celebrates the lesser-known
+    beauty, culture and experiences of God's Own Country.
+    We believe the best journeys are often discovered
+    beyond the usual tourist destinations.
+  </p>
+</section>
+
+<footer>
+  <h2>HIDDEN KERALA.</h2>
+  <p>Beyond the Ordinary. Discover the Unseen.</p>
+  <p>© 2026 Hidden Kerala</p>
+</footer>
+
+<script>
+function savePlace(button) {
+  const saved = button.classList.toggle("saved");
+  button.textContent = saved ? "♥ Saved" : "♡ Save";
+}
+
+const recommendations = {
+  peace: "Kanthalloor — Enjoy peaceful countryside scenery.",
+  adventure: "Thenmala — Explore nature and eco-tourism.",
+  nature: "Marayoor — Discover forests and mountain landscapes.",
+  water: "Munroe Island — Experience beautiful backwaters."
+};
+
+function findPlace(mood, button) {
+  document.getElementById("result").textContent =
+    "✨ Your destination: " + recommendations[mood];
+
+  document.querySelectorAll(".moods button")
+    .forEach(item => item.classList.remove("active"));
+
+  button.classList.add("active");
+}
+
+document.getElementById("search").addEventListener("input", function() {
+  const query = this.value.toLowerCase();
+
+  document.querySelectorAll(".card").forEach(card => {
+    card.style.display =
+      card.textContent.toLowerCase().includes(query)
+      ? "block" : "none";
+  });
+});
+</script>
+
+</body>
+</html>
